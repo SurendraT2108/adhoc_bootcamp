@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Adhoc Tech Company Bootcamp</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1c1f26, #343a40);
+            color: white;
+            margin: 0;
+        }
+
+        header {
+            padding: 20px;
+            background: #222831;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .ceo {
+            font-size: 20px;
+            color: #00e1ff;
+            font-weight: bold;
+        }
+
+        section {
+            background: #2b3038;
+            width: 80%;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px black;
+        }
+
+        input, button {
+            padding: 10px;
+            width: 80%;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: none;
+            font-size: 16px;
+        }
+
+        button {
+            background: #00e1ff;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0096a3;
+        }
+
+        label {
+            display: block;
+            padding: 5px;
+        }
+
+        #result {
+            margin-top: 15px;
+            color: #00ff90;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Adhoc Tech Company</h1>
+    <div class="ceo">CEO: Devika Prakruthi</div>
+</header>
+
+<section>
+    <h2>Team Details</h2>
+
+    <input id="team" placeholder="Team Name">
+
+    <input id="m1" placeholder="Member 1 Name">
+    <input id="m2" placeholder="Member 2 Name">
+    <input id="m3" placeholder="Member 3 Name">
+    <input id="m4" placeholder="Member 4 Name">
+    <input id="m5" placeholder="Member 5 Name">
+    <input id="m6" placeholder="Member 6 Name">
+</section>
+
+<section>
+    <h2>Select Projects</h2>
+
+    <label><input type="checkbox" value="Virtual Mouse"> Virtual Mouse</label>
+    <label><input type="checkbox" value="Fake News Detection"> Fake News Detection</label>
+    <label><input type="checkbox" value="Face Recognition"> Face Recognition</label>
+    <label><input type="checkbox" value="E-Commerce Dashboard"> E-Commerce Dashboard</label>
+    <label><input type="checkbox" value="Chatbot System"> Chatbot System</label>
+
+    <button onclick="submitData()">Submit</button>
+
+    <div id="result"></div>
+</section>
+
+<script>
+    function submitData() {
+
+        const team = document.getElementById("team").value;
+        const m1 = document.getElementById("m1").value;
+        const m2 = document.getElementById("m2").value;
+        const m3 = document.getElementById("m3").value;
+        const m4 = document.getElementById("m4").value;
+        const m5 = document.getElementById("m5").value;
+        const m6 = document.getElementById("m6").value;
+
+        const projects = [];
+        document.querySelectorAll("input[type=checkbox]").forEach(cb => {
+            if (cb.checked) projects.push(cb.value);
+        });
+
+        if (team.trim() === "" || projects.length === 0) {
+            document.getElementById("result").innerText =
+                "Team name and at least 1 project are required.";
+            return;
+        }
+
+        const data = { team, m1, m2, m3, m4, m5, m6, projects };
+
+        fetch("YOUR_GOOGLE_SCRIPT_URL_HERE", {
+            method: "POST",
+            body: JSON.stringify(data),
+            headers: { "Content-Type": "application/json" }
+        })
+        .then(res => res.json())
+        .then(() => {
+            document.getElementById("result").innerText =
+                "Submission saved successfully!";
+        })
+        .catch(() => {
+            document.getElementById("result").innerText =
+                "Error saving submission.";
+        });
+    }
+</script>
+
+</body>
+</html>
